@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  localstack:
+    container_name: localstack-webapp
+    image: localstack/localstack:2.3.2
+    ports:
+      - "4566:4566"
+      - "4510-4559:4510-4559"
+    environment:
+      - DEBUG=1
+      - SERVICES=s3,ec2,autoscaling,elb
+      - DEFAULT_REGION=us-west-2
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+      - AWS_DEFAULT_REGION=us-west-2
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  opa:
+    container_name: opa-webapp
+    image: openpolicyagent/opa:latest
+    ports:
+      - "8181:8181"
+    command: ["run", "--server", "--log-level", "debug", "--addr", "0.0.0.0:8181"]
+
+volumes:
+  localstack-data:

@@ -11,5 +11,5 @@ terraform
 .DS_Store
 
 account.json
-.vscode
-.idea
+.vscode/
+.idea/
