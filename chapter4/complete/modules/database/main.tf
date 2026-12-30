@@ -8,6 +8,8 @@ resource "aws_db_instance" "database" {
   allocated_storage      = 10
   engine                 = "mysql"
   engine_version         = "8.0"
+  backup_retention_period = 7
+  storage_encrypted        = true
   instance_class         = "db.t2.micro"
   identifier             = "${var.namespace}-db-instance"
   name                   = "pets"

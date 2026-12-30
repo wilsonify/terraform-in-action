@@ -17,6 +17,9 @@ resource "azurerm_application_insights" "application_insights" {
 }
 
 resource "azurerm_function_app" "function" {
+  identity {
+    type = "SystemAssigned"
+  }
   name                = local.namespace
   location            = azurerm_resource_group.default.location
   resource_group_name = azurerm_resource_group.default.name

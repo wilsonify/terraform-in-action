@@ -1,4 +1,7 @@
 resource "azurerm_storage_account" "storage_account" {
+  identity {
+    type = "SystemAssigned"
+  }
   name                     = random_string.rand.result
   resource_group_name      = azurerm_resource_group.default.name
   location                 = azurerm_resource_group.default.location

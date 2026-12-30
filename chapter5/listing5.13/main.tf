@@ -14,6 +14,9 @@ resource "azurerm_resource_group" "default" {
 }
 
 resource "azurerm_storage_account" "storage_account" {
+  identity {
+    type = "SystemAssigned"
+  }
   name                     = random_string.rand.result
   resource_group_name      = azurerm_resource_group.default.name
   location                 = azurerm_resource_group.default.location
@@ -94,6 +97,9 @@ resource "azurerm_application_insights" "application_insights" {
 }
 
 resource "azurerm_function_app" "function" {
+  identity {
+    type = "SystemAssigned"
+  }
   name                = local.namespace
   location            = azurerm_resource_group.default.location
   resource_group_name = azurerm_resource_group.default.name

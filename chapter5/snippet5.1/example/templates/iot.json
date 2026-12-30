@@ -5,6 +5,10 @@
         "IotHubs_my_iot_hub_name": {
             "defaultValue": "my-iot-hub2",
             "type": "String"
+        },
+        "location": {
+            "defaultValue": "westus",
+            "type": "String"
         }
     },
     "variables": {},
@@ -13,7 +17,10 @@
             "type": "Microsoft.Devices/IotHubs",
             "apiVersion": "2018-04-01",
             "name": "[parameters('IotHubs_my_iot_hub_name')]",
-            "location": "westus",
+            "identity": {
+                "type": "SystemAssigned"
+            },
+            "location": "[parameters('location')]",
             "sku": {
                 "name": "S1",
                 "tier": "Standard",

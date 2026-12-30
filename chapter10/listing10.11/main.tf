@@ -21,6 +21,24 @@ resource "aws_s3_bucket" "website" {
           },
           "Action": "s3:GetObject",
           "Resource": "arn:aws:s3:::${var.bucket_name}/*"
+          }
+        },
+        {
+          "Sid": "DenyInsecureTransport",
+          "Effect": "Deny",
+          "Principal": {
+            "AWS": "*"
+          },
+          "Action": "s3:*",
+          "Resource": [
+            "arn:aws:s3:::${var.bucket_name}",
+            "arn:aws:s3:::${var.bucket_name}/*"
+          ],
+          "Condition": {
+            "Bool": {
+              "aws:SecureTransport": "false"
+            }
+          }
         }
       ]
     }
