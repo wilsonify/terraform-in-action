@@ -25,7 +25,8 @@ resource "aws_iam_role_policy" "codebuild" {
     {
       "Effect": "Allow",
       "Resource": [
-        "*"
+        "arn:aws:logs:*:*:log-group:/aws/codebuild/*",
+        "arn:aws:logs:*:*:log-group:/aws/codebuild/*:*"
       ],
       "Action": [
         "logs:CreateLogGroup",
